@@ -1,0 +1,14 @@
+{
+  "name": "smart-utility-toolkit",
+  "version": "1.0.0",
+  "description": "A collection of mini backend utilities built with **only Node.js core modules** (`process`, `http`, `fs`, `crypto`) — no external packages or frameworks.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

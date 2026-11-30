@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murmur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="auth" class="auth">
+    <section class="auth-brand">
+      <div class="rings"></div>
+      <div class="wordmark"><i></i>Murmur</div>
+      <div class="brand-copy">
+        <h1>Talk it through, together.</h1>
+        <p>Live rooms for study groups, project teams and friends. Pick a room and say hello.</p>
+      </div>
+    </section>
+    <section class="auth-panel">
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabLogin" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" id="tabSignup" aria-selected="false">Create account</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field hidden" id="usernameField">
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password">
+          </div>
+          <p class="error" id="authError" role="alert"></p>
+          <button class="primary" id="authSubmit" type="submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="app" class="app hidden">
+    <aside class="side" id="side">
+      <div class="side-head">
+        <div class="wordmark"><i></i>Murmur</div>
+      </div>
+      <h3>Rooms</h3>
+      <nav class="rooms" id="rooms"></nav>
+      <form class="new-room" id="newRoom">
+        <input id="newRoomName" placeholder="New room name" maxlength="24" aria-label="New room name">
+        <button type="submit">Add</button>
+      </form>
+      <div class="me">
+        <div id="meAvatar"></div>
+        <div class="grow">
+          <strong id="meName"></strong>
+          <span>Online</span>
+        </div>
+        <button class="logout" id="logout" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <header class="main-head">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open rooms">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <h2 id="roomTitle">#general</h2>
+        <small id="roomCount"></small>
+      </header>
+      <div class="feed" id="feed"></div>
+      <div class="typing" id="typing"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="message" placeholder="Write a message, or type /help" maxlength="500" aria-label="Message">
+        <button class="send" type="submit" aria-label="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <aside class="members">
+      <h3 id="membersTitle">In this room</h3>
+      <div id="members"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
